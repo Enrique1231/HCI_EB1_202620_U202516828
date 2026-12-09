@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Profesionales con Experiencia</title>
+  <link rel="stylesheet" href="./css/estilos.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Barra de navegación entre los 3 segmentos -->
+  <nav class="segment-switcher" aria-label="Vistas por segmento de usuario">
+    <div class="container segment-switcher__inner">
+      <span class="segment-switcher__label">Prototipo UX:</span>
+      <ul class="segment-switcher__list">
+        <li><a href="./index.html" class="segment-link">1. Estudiantes / Egresados</a></li>
+        <li><a href="./segmento2.html" class="segment-link" aria-current="page">2. Profesionales</a></li>
+        <li><a href="./segmento3.html" class="segment-link">3. Reconversión / Accesible</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Encabezado fiel al wireframe del Segmento 2 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./segmento2.html" class="brand-logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+        <span>Conecta Empleo</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación de profesionales">
+        <ul class="nav-list">
+          <li><a href="#tabla-comparativa" class="nav-link">Empleos</a></li>
+          <li><a href="#tabla-comparativa" class="nav-link active" id="nav-comparador-count">Comparador (2)</a></li>
+          <li><a href="#networking" class="nav-link">Networking</a></li>
+          <li><a href="#control-privacidad" class="nav-link">Privacidad</a></li>
+        </ul>
+        <button type="button" class="btn-outline-header" id="btn-perfil-guardado">
+          Perfil guardado <span aria-hidden="true">👤</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container main-content">
+    <h1 class="sr-only">Conecta Empleo: Comparador Inteligente para Profesionales con Experiencia</h1>
+
+    <div id="status-announcer" class="status-banner" role="status" aria-live="polite"></div>
+
+    <div class="grid-seg2">
+      <!-- Columna Izquierda: Asistente Comparador IA con sliders -->
+      <aside class="card ia-card" aria-labelledby="ia-title-seg2">
+        <div class="ia-card__header">
+          <h2 id="ia-title-seg2" class="card-title-sm">
+            <span aria-hidden="true">✨</span> ASISTENTE COMPARADOR IA
+          </h2>
+          <span class="badge-ia">Sugerido por IA <span aria-hidden="true">✦</span></span>
+        </div>
+
+        <p class="ia-subtitle"><strong>Ponderación de prioridades</strong></p>
+
+        <form class="sliders-form" id="form-ponderacion">
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="slider-salario">Salario S/</label>
+              <span class="slider-val" id="val-salario">70%</span>
+            </div>
+            <div class="slider-control-row">
+              <input type="range" id="slider-salario" min="0" max="100" value="70">
+              <button type="button" class="btn-step" data-target="slider-salario" aria-label="Aumentar prioridad de Salario">+</button>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="slider-modalidad">Modalidad (Remoto)</label>
+              <span class="slider-val" id="val-modalidad">50%</span>
+            </div>
+            <div class="slider-control-row">
+              <input type="range" id="slider-modalidad" min="0" max="100" value="50">
+              <button type="button" class="btn-step" data-target="slider-modalidad" aria-label="Aumentar prioridad de Modalidad Remota">+</button>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="slider-crecimiento">Crecimiento / Beneficios</label>
+              <span class="slider-val" id="val-crecimiento">40%</span>
+            </div>
+            <div class="slider-control-row">
+              <input type="range" id="slider-crecimiento" min="0" max="100" value="40">
+              <button type="button" class="btn-step" data-target="slider-crecimiento" aria-label="Aumentar prioridad de Crecimiento y Beneficios">+</button>
+            </div>
+          </div>
+
+          <p class="ia-recommendation-note" id="ia-veredicto-comparador">
+            Afinidad IA: <strong>Senior Dev B (91%)</strong> destaca por remuneración y liderazgo.
+          </p>
+
+          <button type="button" class="btn-secondary full-width" id="btn-restablecer-sliders">
+            Restablecer <span aria-hidden="true">↺</span>
+          </button>
+        </form>
+      </aside>
+
+      <!-- Columna Derecha: Tabla Comparativa y Control de Privacidad -->
+      <div class="seg2-right-col">
+        <section class="card table-card" id="tabla-comparativa" aria-labelledby="titulo-comparativa">
+          <h2 id="titulo-comparativa" class="section-heading">TABLA COMPARATIVA: OPORTUNIDADES GUARDADAS (2/3)</h2>
+
+          <div class="table-responsive">
+            <table class="comparison-table">
+              <caption class="sr-only">Comparación lado a lado de ofertas guardadas para Senior Developer</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Criterio</th>
+                  <th scope="col" id="col-dev-a">Senior Dev A (TechCorp)</th>
+                  <th scope="col" id="col-dev-b">Senior Dev B (InnovaSoft)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Remuneración</th>
+                  <td data-col="a">S/ 9,500</td>
+                  <td data-col="b">S/ 10,200</td>
+                </tr>
+                <tr>
+                  <th scope="row">Modalidad</th>
+                  <td data-col="a">100% Remoto (Flex)</td>
+                  <td data-col="b">Híbrido (San Isidro)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Beneficios</th>
+                  <td data-col="a">EPS 100%, Bono anual</td>
+                  <td data-col="b">EPS 80%, Línea carrera</td>
+                </tr>
+                <tr>
+                  <th scope="row">Crecimiento</th>
+                  <td data-col="a">Alta capacitación</td>
+                  <td data-col="b">Liderazgo técnico</td>
+                </tr>
+                <tr>
+                  <th scope="row">Privacidad</th>
+                  <td data-col="a"><span class="privacy-tag">[✓ Datos protegidos]</span></td>
+                  <td data-col="b"><span class="privacy-tag">[✓ Datos protegidos]</span></td>
+                </tr>
+                <tr class="action-row">
+                  <th scope="row"><span class="sr-only">Acciones</span></th>
+                  <td data-col="a">
+                    <button type="button" class="btn-primary-cta btn-sm-cta" data-postular="Senior Dev A (TechCorp)">
+                      POSTULAR EN 1 CLIC <span aria-hidden="true">→</span>
+                    </button>
+                    <button type="button" class="btn-link-discard" data-descartar="Senior Dev A (TechCorp)">Descartar</button>
+                  </td>
+                  <td data-col="b">
+                    <button type="button" class="btn-primary-cta btn-sm-cta" data-postular="Senior Dev B (InnovaSoft)">
+                      POSTULAR EN 1 CLIC <span aria-hidden="true">→</span>
+                    </button>
+                    <button type="button" class="btn-link-discard" data-descartar="Senior Dev B (InnovaSoft)">Descartar</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Barra inferior de Control de Privacidad -->
+        <section class="card privacy-bar" id="control-privacidad" aria-label="Control de privacidad de datos">
+          <div class="privacy-bar__info">
+            <span class="privacy-lock" aria-hidden="true">🔒</span>
+            <p>
+              <strong>CONTROL DE PRIVACIDAD:</strong>
+              Datos compartidos únicamente con reclutadores verificados |
+              <button type="button" class="btn-inline-link" id="btn-editar-permisos" aria-expanded="false" aria-controls="panel-permisos-privacidad">
+                Editar permisos <span aria-hidden="true">⚙</span>
+              </button>
+            </p>
+          </div>
+
+          <div id="panel-permisos-privacidad" class="privacy-drawer" hidden>
+            <label class="req-check">
+              <input type="checkbox" checked id="permiso-cv">
+              <span>Compartir CV resumido solo al postular en 1 clic</span>
+            </label>
+            <label class="req-check">
+              <input type="checkbox" id="permiso-empresa-actual">
+              <span>Ocultar mi perfil a mi empleador actual</span>
+            </label>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Conecta Empleo · Plataforma accesible bajo estándares WCAG 2.2 AA · Segmento 2</p>
+    </div>
+  </footer>
+</body>
+</html>

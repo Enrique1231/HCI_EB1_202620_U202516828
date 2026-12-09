@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Reconversión Laboral y Accesibilidad</title>
+  <link rel="stylesheet" href="./css/estilos.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Barra de navegación entre los 3 segmentos -->
+  <nav class="segment-switcher" aria-label="Vistas por segmento de usuario">
+    <div class="container segment-switcher__inner">
+      <span class="segment-switcher__label">Prototipo UX:</span>
+      <ul class="segment-switcher__list">
+        <li><a href="./index.html" class="segment-link">1. Estudiantes / Egresados</a></li>
+        <li><a href="./segmento2.html" class="segment-link">2. Profesionales</a></li>
+        <li><a href="./segmento3.html" class="segment-link" aria-current="page">3. Reconversión / Accesible</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Encabezado Inclusivo fiel al wireframe del Segmento 3 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./segmento3.html" class="brand-logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>Conecta Empleo</span>
+      </a>
+
+      <div class="a11y-toolbar" role="toolbar" aria-label="Herramientas de accesibilidad y ayuda">
+        <button type="button" class="btn-a11y" id="btn-texto-grande" aria-pressed="false">
+          <strong>A+</strong> Texto grande
+        </button>
+        <button type="button" class="btn-a11y" id="btn-alto-contraste" aria-pressed="false">
+          <span aria-hidden="true">◑</span> Alto Contraste
+        </button>
+        <button type="button" class="btn-a11y" id="btn-ayuda-pasos" aria-expanded="false" aria-controls="guia-ayuda-box">
+          <span aria-hidden="true">?</span> Ayuda paso a paso
+        </button>
+        <a href="#mi-cuenta" class="btn-a11y">
+          Mi Cuenta <span aria-hidden="true">👤</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container main-content seg3-container">
+    <h1 class="sr-only">Conecta Empleo: Asistente Accesible de Reconversión Laboral</h1>
+
+    <!-- Caja de Ayuda Paso a Paso (desplegable) -->
+    <section id="guia-ayuda-box" class="card help-box" hidden aria-label="Guía rápida de uso">
+      <h2>Guía rápida en 3 pasos sencillos</h2>
+      <ol>
+        <li><strong>Paso 1:</strong> Presiona el botón grande "Hablar para buscar" o escribe lo que sabes hacer en tu día a día.</li>
+        <li><strong>Paso 2:</strong> Revisa el puesto compatible y usa "Traducir jerga técnica" si encuentras palabras difíciles.</li>
+        <li><strong>Paso 3:</strong> Pulsa "Ver ruta de cambio y requisitos" para conocer cómo postular paso a paso.</li>
+      </ol>
+    </section>
+
+    <!-- Indicador de progreso (Visibilidad del estado: Paso 1 de 3) -->
+    <nav class="stepper-nav" aria-label="Progreso de búsqueda guiada">
+      <ol class="stepper-list">
+        <li class="stepper-item active" aria-current="step">
+          <span class="stepper-title">Paso 1 de 3: Tus habilidades actuales</span>
+          <span class="stepper-bar" aria-hidden="true"></span>
+        </li>
+        <li class="stepper-item">
+          <span>[Paso 2: Ver opciones]</span>
+        </li>
+        <li class="stepper-item">
+          <span>[Paso 3: Guía de postulación]</span>
+        </li>
+      </ol>
+    </nav>
+
+    <div id="status-announcer" class="status-banner" role="status" aria-live="polite"></div>
+
+    <!-- Tarjeta Superior: Asistente Multimodal por Voz e IA -->
+    <section class="card ia-voice-card" aria-labelledby="titulo-voz-ia">
+      <div class="ia-card__header">
+        <h2 id="titulo-voz-ia" class="section-heading">ASISTENTE MULTIMODAL POR VOZ E IA</h2>
+        <span class="badge-ia">Sugerido por IA <span aria-hidden="true">✦</span></span>
+      </div>
+
+      <div class="voice-cta-wrapper">
+        <span class="sound-waves" aria-hidden="true">(((</span>
+        <button type="button" class="btn-voice-large" id="btn-hablar-buscar" aria-pressed="false">
+          <span aria-hidden="true">🎙</span> Hablar para buscar
+        </button>
+        <span class="sound-waves" aria-hidden="true">)))</span>
+        <span class="voice-hint">Botón grande para comandos de voz</span>
+      </div>
+
+      <!-- Transcripción editable (Control y autonomía del usuario) -->
+      <div class="transcription-box">
+        <label for="texto-habilidades" class="sr-only">Transcripción de voz o escritura de habilidades cotidianas</label>
+        <textarea id="texto-habilidades" class="transcription-textarea" rows="3">Tengo experiencia en atención al cliente y ventas, quiero cambiar a soporte digital...</textarea>
+        <p class="edit-caption"><span aria-hidden="true">✏️</span> Puedes escribir o editar este texto aquí</p>
+      </div>
+
+      <!-- Switch de Autonomía IA -->
+      <div class="ia-switch-row">
+        <div class="switch-status">
+          <span class="toggle-visual active" id="visual-switch-ia" aria-hidden="true"></span>
+          <strong id="estado-texto-ia">ASISTENCIA DE IA ACTIVA</strong>
+        </div>
+        <button type="button" class="btn-outline-sm" id="btn-toggle-ia" aria-pressed="true">
+          Desactivar IA
+        </button>
+      </div>
+
+      <p class="tip-banner">
+        <span aria-hidden="true">💡</span> Di o escribe tus habilidades cotidianas: comunicación, manejo de caja, atención, etc.
+      </p>
+    </section>
+
+    <!-- Tarjeta Inferior: Puesto Compatible en Otro Sector -->
+    <article class="card job-card-seg3" aria-labelledby="titulo-reconversion">
+      <h2 id="titulo-reconversion" class="section-heading">PUESTO COMPATIBLE EN OTRO SECTOR (RECONVERSIÓN)</h2>
+
+      <div class="job-seg3-header">
+        <h3 class="job-title">Asistente de Soporte al Cliente Digital</h3>
+        <p class="job-company">Sonia Tech | 100% Remoto</p>
+        <p class="compatibility-ok">
+          <span aria-hidden="true">✓</span> <strong>85% Compatible</strong> con tus habilidades de Atención al Cliente
+        </p>
+      </div>
+
+      <!-- Traductor de Jerga Técnica (Diseño Inclusivo: Prioriza comprensión) -->
+      <div class="jargon-box">
+        <button type="button" class="btn-outline-sm" id="btn-traducir-jerga" aria-expanded="true" aria-controls="explicacion-simple-box">
+          <span aria-hidden="true">📖</span> Traducir jerga técnica
+        </button>
+        <div id="explicacion-simple-box" class="simple-explanation">
+          <p id="texto-jerga">
+            <strong>Explicación simple:</strong> Ayudar a usuarios por chat y teléfono a resolver dudas de la web, sin programar.
+          </p>
+        </div>
+      </div>
+
+      <div class="job-actions">
+        <button type="button" class="btn-primary-cta btn-large-accessible" id="btn-ver-ruta-cambio">
+          VER RUTA DE CAMBIO Y REQUISITOS <span aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="btn-secondary" id="btn-guardar-seg3" aria-pressed="false">
+          Guardar en mis ofertas
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Conecta Empleo · Plataforma accesible bajo estándares WCAG 2.2 AA · Segmento 3</p>
+    </div>
+  </footer>
+</body>
+</html>
